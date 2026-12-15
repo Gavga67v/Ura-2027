@@ -1,0 +1,243 @@
+:root {
+  --bg-top: #071326;
+  --bg-bottom: #122c4f;
+  --card-bg: rgba(12, 28, 52, 0.78);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --text-main: #f5f9ff;
+  --text-muted: #c6d6eb;
+  --accent: #ffd166;
+  --accent-hover: #ffbe3b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top, var(--bg-bottom), var(--bg-top) 75%);
+  display: grid;
+  place-items: center;
+  padding: 5.5rem 1rem 3rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Гирлянда */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 1rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.garland li {
+  position: relative;
+  width: 12px;
+  height: 20px;
+  border-radius: 50%;
+  margin-top: 14px;
+  animation: blink 1.8s infinite alternate ease-in-out;
+}
+
+.garland li::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background: #2b3a4a;
+  border-radius: 2px;
+}
+
+.garland li::after {
+  content: "";
+  position: fixed;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  z-index: -1;
+}
+
+.garland li:nth-child(4n + 1) {
+  background: #ff595e;
+  box-shadow: 0 0 14px #ff595e;
+}
+
+.garland li:nth-child(4n + 2) {
+  background: #ffca3a;
+  box-shadow: 0 0 14px #ffca3a;
+  animation-delay: 0.4s;
+}
+
+.garland li:nth-child(4n + 3) {
+  background: #8ac926;
+  box-shadow: 0 0 14px #8ac926;
+  animation-delay: 0.8s;
+}
+
+.garland li:nth-child(4n) {
+  background: #4cc9f0;
+  box-shadow: 0 0 14px #4cc9f0;
+  animation-delay: 1.2s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Снегопад */
+.snowflakes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.snowflakes span {
+  position: absolute;
+  top: -2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.2rem;
+  animation: fall linear infinite;
+}
+
+.snowflakes span:nth-child(1) { left: 6%; animation-duration: 11s; animation-delay: 0s; font-size: 1rem; }
+.snowflakes span:nth-child(2) { left: 15%; animation-duration: 14s; animation-delay: -3s; font-size: 1.4rem; }
+.snowflakes span:nth-child(3) { left: 26%; animation-duration: 10s; animation-delay: -6s; font-size: 1.1rem; }
+.snowflakes span:nth-child(4) { left: 37%; animation-duration: 15s; animation-delay: -2s; font-size: 1.5rem; }
+.snowflakes span:nth-child(5) { left: 48%; animation-duration: 12s; animation-delay: -8s; font-size: 1rem; }
+.snowflakes span:nth-child(6) { left: 59%; animation-duration: 13s; animation-delay: -4s; font-size: 1.3rem; }
+.snowflakes span:nth-child(7) { left: 70%; animation-duration: 11s; animation-delay: -7s; font-size: 1.2rem; }
+.snowflakes span:nth-child(8) { left: 80%; animation-duration: 16s; animation-delay: -5s; font-size: 1.5rem; }
+.snowflakes span:nth-child(9) { left: 89%; animation-duration: 12s; animation-delay: -1s; font-size: 1.1rem; }
+.snowflakes span:nth-child(10) { left: 95%; animation-duration: 14s; animation-delay: -9s; font-size: 1.3rem; }
+
+@keyframes fall {
+  0% {
+    transform: translateY(-2rem) translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(18px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(105vh) translateX(-14px) rotate(360deg);
+  }
+}
+
+/* Карточка */
+.card {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(255, 209, 102, 0.12);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 20px rgba(255, 209, 102, 0.25);
+}
+
+.message {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 52ch;
+  margin: 0 auto 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #162238;
+  background: var(--accent);
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.wishes {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.wish-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.wish-item strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.wish-item span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland li,
+  .snowflakes span,
+  .btn {
+    animation: none;
+    transition: none;
+  }
+}
